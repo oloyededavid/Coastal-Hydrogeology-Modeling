@@ -51,7 +51,7 @@ import rasterio
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE, OUT = ROOT / "data_cache", ROOT / "outputs"
-MF6 = os.environ.get("MF6_EXE", "/home/user/tools/mf6/pkg/bin/mf6")
+MF6 = os.environ.get("MF6_EXE") or shutil.which("mf6") or "/home/user/tools/mf6/pkg/bin/mf6"
 F = 5  # 30 m -> 150 m
 KS = [5.0, 15.0, 40.0]
 BASES = [-30.0, -60.0]

@@ -8,12 +8,13 @@ solution is   h(x)^2 = h0^2 + (N / K) * x * (L - x),   with the water divide at 
     python3 code/pipeline/test_mf6_dupuit.py        (or: pytest code/pipeline/test_mf6_dupuit.py)
 """
 import os
+import shutil
 import tempfile
 
 import flopy
 import numpy as np
 
-MF6 = os.environ.get("MF6_EXE", "/home/user/tools/mf6/pkg/bin/mf6")
+MF6 = os.environ.get("MF6_EXE") or shutil.which("mf6") or "/home/user/tools/mf6/pkg/bin/mf6"
 
 
 def run_strip(L=4000.0, ncol=161, h0=30.0, K=10.0, N=1e-3, top=60.0):
